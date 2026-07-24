@@ -1,0 +1,55 @@
+.auth-form,
+.stack-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.field-label,
+.mini-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-height: 2.95rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(94, 78, 60, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: rgba(94, 132, 100, 0.55);
+  box-shadow: 0 0 0 4px rgba(134, 169, 140, 0.16);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.feedback,
+.notice,
+.auth-status {
+  min-height: 1.25rem;
+  font-size: 0.93rem;
+  color: var(--accent-strong);
+}
+
+.auth-status.is-error,
+.notice.is-error {
+  color: #a35555;
+}

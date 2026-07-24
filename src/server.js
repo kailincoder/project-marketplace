@@ -10,8 +10,18 @@ const { createClient } = require('@supabase/supabase-js');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+function getSupabaseProjectUrl() {
+  const rawUrl = process.env.SUPABASE_URL;
+
+  if (!rawUrl) {
+    throw new Error('SUPABASE_URL is required');
+  }
+
+  return rawUrl;
+}
+
 const supabase = createClient(
-  process.env.SUPABASE_URL,
+  getSupabaseProjectUrl(),
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
@@ -79,8 +89,15 @@ app.post('/api/auth/register', async (req, res) => {
     .select('id, username')
     .single();
 
-  if (error || !user) {
-    return res.status(500).json({ error: 'Failed to create user' });
+  console.log('Insert Result:', { user, error});
+
+  if (error) { 
+    console.error('Supabase insert error:' , error);
+    return res.status(500).json({
+      error: error.message,
+      details: error.details,
+      code: error.code
+    })
   }
 
   req.session.userId = user.id;

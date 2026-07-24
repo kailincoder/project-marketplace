@@ -1,0 +1,7 @@
+.repository-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.helper-copy {
+  color: var(--text-muted);
+}

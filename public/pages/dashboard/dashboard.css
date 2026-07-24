@@ -1,0 +1,11 @@
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.main-content {
+  display: grid;
+  gap: var(--space-5);
+}

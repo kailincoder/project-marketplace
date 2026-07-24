@@ -1,0 +1,13 @@
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('../../components/buttons/button.css');
+@import url('../../components/cards/card.css');
+@import url('../../components/forms/form.css');
+@import url('../../components/hero/hero.css');
+@import url('../../components/header/header.css');
+@import url('../../pages/home/home.css');
+@import url('../../pages/login/login.css');
+@import url('../../pages/dashboard/dashboard.css');
+@import url('../../pages/projects/projects.css');
+@import url('../../pages/repository/repository.css');
+@import url('../../pages/capture/capture.css');

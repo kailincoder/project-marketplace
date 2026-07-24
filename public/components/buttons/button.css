@@ -1,0 +1,84 @@
+.tab-row,
+.toolbar,
+.filter-row,
+.stats-row,
+.page-actions,
+.nav-stack,
+.side-links {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.tab-row,
+.filter-row {
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(244, 236, 227, 0.9);
+  border: 1px solid rgba(94, 78, 60, 0.08);
+}
+
+.button,
+.chip,
+.nav-link,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.8rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover,
+.chip:hover,
+.nav-link:hover,
+.icon-button:hover {
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  background: var(--accent-strong);
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+
+.button-secondary,
+.button-ghost,
+.chip,
+.nav-link,
+.icon-button {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+  border: 1px solid rgba(94, 78, 60, 0.12);
+}
+
+.button-secondary.active,
+.chip.active,
+.nav-link.active {
+  border-color: rgba(94, 132, 100, 0.35);
+  color: var(--accent-strong);
+  background: rgba(220, 233, 220, 0.65);
+}
+
+.button-ghost {
+  min-height: 2.5rem;
+  padding: 0.65rem 0.95rem;
+}
+
+.button-block {
+  width: 100%;
+}
+
+.icon-button {
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+}

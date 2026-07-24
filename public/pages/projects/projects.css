@@ -1,0 +1,10 @@
+.repo-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.repo-toolbar .filter-row {
+  justify-content: flex-end;
+}

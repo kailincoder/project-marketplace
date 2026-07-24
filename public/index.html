@@ -4,135 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project Marketplace</title>
-    <style>
-      body { font-family: Arial, sans-serif; margin: 0; padding: 2rem; background: #f7f7f7; }
-      .card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
-      form { display: grid; gap: 0.5rem; margin-top: 1rem; }
-      input, textarea, button { padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; }
-      button { background: #2563eb; color: white; cursor: pointer; }
-      .row { display: flex; gap: 1rem; flex-wrap: wrap; }
-      .status { margin-top: 0.5rem; color: #0f766e; }
-    </style>
+    <meta
+      name="description"
+      content="A lightweight yarn planning workspace with auth, projects, and a repository shell."
+    />
+    <link rel="stylesheet" href="/shared/styles/app.css" />
+    <script type="module" src="/shared/app.js"></script>
   </head>
   <body>
-    <div class="card">
-      <h1>Project Marketplace</h1>
-      <p>Register, sign in, and publish your own project ideas.</p>
-      <div class="row">
-        <div>
-          <h3>Register</h3>
-          <form id="register-form">
-            <input name="username" placeholder="Username" required />
-            <input name="password" type="password" placeholder="Password" required />
-            <button type="submit">Register</button>
-          </form>
-        </div>
-        <div>
-          <h3>Login</h3>
-          <form id="login-form">
-            <input name="username" placeholder="Username" required />
-            <input name="password" type="password" placeholder="Password" required />
-            <button type="submit">Login</button>
-          </form>
-        </div>
-      </div>
-      <button id="logout-btn" style="margin-top:1rem;display:none;">Logout</button>
-      <div id="auth-status" class="status"></div>
-
-      <h3 style="margin-top:1.5rem;">Create Project</h3>
-      <form id="project-form">
-        <input name="name" placeholder="Project name" required />
-        <textarea name="description" placeholder="Project description" rows="3" required></textarea>
-        <button type="submit">Save Project</button>
-      </form>
-
-      <h3 style="margin-top:1.5rem;">Projects</h3>
-      <button onclick="loadProjects()">Load Projects</button>
-      <div id="projects"></div>
-    </div>
-
-    <script>
-      async function loadProjects() {
-        const response = await fetch('/api/projects');
-        const projects = await response.json();
-        const container = document.getElementById('projects');
-        container.innerHTML = projects.map(project => `<div style="margin-top:1rem;padding:1rem;border:1px solid #ddd;border-radius:6px;"><strong>${project.name}</strong><p>${project.description}</p></div>`).join('');
-      }
-
-      async function checkAuth() {
-        try {
-          const response = await fetch('/api/auth/me');
-          if (response.ok) {
-            const user = await response.json();
-            document.getElementById('auth-status').textContent = `Signed in as ${user.username}`;
-            document.getElementById('logout-btn').style.display = 'inline-block';
-          } else {
-            document.getElementById('auth-status').textContent = 'Not signed in';
-            document.getElementById('logout-btn').style.display = 'none';
-          }
-        } catch (error) {
-          document.getElementById('auth-status').textContent = 'Not signed in';
-        }
-      }
-
-      document.getElementById('register-form').addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const formData = new FormData(event.target);
-        const payload = Object.fromEntries(formData.entries());
-        const response = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json();
-        document.getElementById('auth-status').textContent = response.ok ? `Registered as ${result.username}` : result.error;
-        if (response.ok) {
-          checkAuth();
-        }
-      });
-
-      document.getElementById('login-form').addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const formData = new FormData(event.target);
-        const payload = Object.fromEntries(formData.entries());
-        const response = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json();
-        document.getElementById('auth-status').textContent = response.ok ? `Signed in as ${result.username}` : result.error;
-        if (response.ok) {
-          checkAuth();
-        }
-      });
-
-      document.getElementById('logout-btn').addEventListener('click', async () => {
-        await fetch('/api/auth/logout', { method: 'POST' });
-        checkAuth();
-      });
-
-      document.getElementById('project-form').addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const formData = new FormData(event.target);
-        const payload = Object.fromEntries(formData.entries());
-        const response = await fetch('/api/projects', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json();
-        if (response.ok) {
-          event.target.reset();
-          loadProjects();
-          document.getElementById('auth-status').textContent = `Project saved: ${result.name}`;
-        } else {
-          document.getElementById('auth-status').textContent = result.error;
-        }
-      });
-
-      checkAuth();
-      loadProjects();
-    </script>
+    <div id="app"></div>
   </body>
 </html>
